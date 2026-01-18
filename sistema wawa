@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>😈</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: red;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .msg {
+      font-size: 10vw; /* LO MAS GRANDE POSIBLE */
+      font-weight: 900;
+      color: black;
+      text-align: center;
+      animation: blink 0.4s infinite;
+      user-select: none;
+    }
+
+    @keyframes blink {
+      0%   { color: white; }
+      50%  { color: black; }
+      100% { color: white; }
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  // ALERT INICIAL
+  alert("JAJA FUISTE HACKEAO POR VOLKSAWGEN 777");
+
+  const texto = "JAJA FUISTE HACKEAO POR VOLKSAWGEN 777";
+
+  // TEXTO PRINCIPAL
+  const mainMsg = document.createElement("div");
+  mainMsg.className = "msg";
+  mainMsg.textContent = texto;
+  document.body.appendChild(mainMsg);
+
+  // DESPUÉS DE 19 SEGUNDOS EMPIEZA EL CAOS
+  setTimeout(() => {
+    const spamInterval = setInterval(() => {
+      const newMsg = document.createElement("div");
+      newMsg.className = "msg";
+      newMsg.textContent = texto;
+      document.body.appendChild(newMsg);
+    }, 300);
+
+    // LIMPIAR LA PÁGINA DESPUÉS DE UN RATO
+    setTimeout(() => {
+      clearInterval(spamInterval);
+      document.body.innerHTML = "";
+    }, 6000);
+
+  }, 19000);
+</script>
+
+</body>
+</html>
